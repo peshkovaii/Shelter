@@ -1,25 +1,50 @@
 package org.example;
 
+import com.zaxxer.hikari.HikariDataSource;
+import org.example.config.DatabaseConfig;
+import org.example.config.DatabaseMigration;
 import org.example.factory.ConsoleUIFactory;
 import org.example.repository.AdopterRepository;
 import org.example.repository.AdoptionRequestRepository;
 import org.example.repository.AnimalRepository;
-import org.example.repository.inmemory.InMemoryAdopterRepository;
-import org.example.repository.inmemory.InMemoryAdoptionRequestRepository;
-import org.example.repository.inmemory.InMemoryAnimalRepository;
+import org.example.repository.jdbc.JdbcAdopterRepository;
+import org.example.repository.jdbc.JdbcAdoptionRequestRepository;
+import org.example.repository.jdbc.JdbcAnimalRepository;
+import org.example.repository.jdbc.JdbcExecutor;
 import org.example.service.ShelterService;
+import org.example.transaction.JdbcTransactionManager;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
+
     public static void main(String[] args) {
-        AnimalRepository animalRepository = new InMemoryAnimalRepository();
-        AdopterRepository adopterRepository = new InMemoryAdopterRepository();
-        AdoptionRequestRepository adoptionRequestRepository = new InMemoryAdoptionRequestRepository();
+        try (HikariDataSource dataSource =
+                     DatabaseConfig.createDataSource()) {
 
+            DatabaseMigration.migrate(dataSource);
 
-        ShelterService service = new ShelterService(animalRepository, adopterRepository, adoptionRequestRepository);
+            JdbcTransactionManager transactionManager =
+                    new JdbcTransactionManager(dataSource);
 
-        ConsoleUIFactory.create(service).run();
+            JdbcExecutor executor =
+                    new JdbcExecutor(dataSource, transactionManager);
+
+            AnimalRepository animalRepository =
+                    new JdbcAnimalRepository(executor);
+
+            AdopterRepository adopterRepository =
+                    new JdbcAdopterRepository(executor);
+
+            AdoptionRequestRepository requestRepository =
+                    new JdbcAdoptionRequestRepository(executor);
+
+            ShelterService service = new ShelterService(
+                    animalRepository,
+                    adopterRepository,
+                    requestRepository,
+                    transactionManager
+            );
+
+            ConsoleUIFactory.create(service).run();
+        }
     }
 }

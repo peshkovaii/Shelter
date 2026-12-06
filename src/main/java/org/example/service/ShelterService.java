@@ -9,6 +9,7 @@ import org.example.core.enums.RequestStatus;
 import org.example.repository.AdopterRepository;
 import org.example.repository.AdoptionRequestRepository;
 import org.example.repository.AnimalRepository;
+import org.example.transaction.TransactionManager;
 import org.example.validator.AdopterValidator;
 import org.example.validator.AnimalValidator;
 
@@ -20,11 +21,31 @@ public class ShelterService {
     private final AdoptionRequestRepository requestRepository;
     private final AnimalValidator animalValidator = new AnimalValidator();
     private final AdopterValidator adopterValidator = new AdopterValidator();
+    private final TransactionManager transactionManager;
 
-    public ShelterService(AnimalRepository animalRepository, AdopterRepository adopterRepository, AdoptionRequestRepository requestRepository) {
+    public ShelterService(
+            AnimalRepository animalRepository,
+            AdopterRepository adopterRepository,
+            AdoptionRequestRepository requestRepository
+    ) {
+        this(
+                animalRepository,
+                adopterRepository,
+                requestRepository,
+                Runnable::run
+        );
+    }
+
+    public ShelterService(
+            AnimalRepository animalRepository,
+            AdopterRepository adopterRepository,
+            AdoptionRequestRepository requestRepository,
+            TransactionManager transactionManager
+    ) {
         this.animalRepository = animalRepository;
         this.adopterRepository = adopterRepository;
         this.requestRepository = requestRepository;
+        this.transactionManager = transactionManager;
     }
 
     public Animal addAnimal(Animal animal) {
@@ -86,8 +107,13 @@ public class ShelterService {
         return requestRepository.findAll();
     }
 
-
     public void approveRequest(Long requestId) {
+        transactionManager.execute(
+                () -> approveRequestInternal(requestId)
+        );
+    }
+
+    private void approveRequestInternal(Long requestId) {
         AdoptionRequest request = requestRepository.findById(requestId)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Заявка не найдена")
