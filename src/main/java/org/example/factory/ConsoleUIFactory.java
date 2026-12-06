@@ -1,9 +1,17 @@
-
 package org.example.factory;
 
 import org.example.service.ShelterService;
 import org.example.ui.ConsoleUI;
-import org.example.ui.command.impl.*;
+import org.example.ui.command.impl.AddAdopterCommand;
+import org.example.ui.command.impl.AddAnimalCommand;
+import org.example.ui.command.impl.ApproveAdoptionRequestCommand;
+import org.example.ui.command.impl.CreateAdoptionRequestCommand;
+import org.example.ui.command.impl.DeleteAnimalCommand;
+import org.example.ui.command.impl.GetAnimalCommand;
+import org.example.ui.command.impl.ListAdoptersCommand;
+import org.example.ui.command.impl.ListAnimalsCommand;
+import org.example.ui.command.impl.ListRequestsCommand;
+
 
 public class ConsoleUIFactory {
 

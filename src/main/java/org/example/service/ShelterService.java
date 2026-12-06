@@ -1,7 +1,6 @@
 package org.example.service;
 
 
-
 import org.example.core.Adopter;
 import org.example.core.AdoptionRequest;
 import org.example.core.Animal;
@@ -10,8 +9,8 @@ import org.example.core.enums.RequestStatus;
 import org.example.repository.AdopterRepository;
 import org.example.repository.AdoptionRequestRepository;
 import org.example.repository.AnimalRepository;
-import org.example.validator.AnimalValidator;
 import org.example.validator.AdopterValidator;
+import org.example.validator.AnimalValidator;
 
 import java.util.List;
 
@@ -22,22 +21,22 @@ public class ShelterService {
     private final AnimalValidator animalValidator = new AnimalValidator();
     private final AdopterValidator adopterValidator = new AdopterValidator();
 
-    public ShelterService(AnimalRepository animalRepository, AdopterRepository adopterRepository,AdoptionRequestRepository requestRepository){
+    public ShelterService(AnimalRepository animalRepository, AdopterRepository adopterRepository, AdoptionRequestRepository requestRepository) {
         this.animalRepository = animalRepository;
         this.adopterRepository = adopterRepository;
         this.requestRepository = requestRepository;
     }
 
-    public Animal addAnimal(Animal animal){
+    public Animal addAnimal(Animal animal) {
         animalValidator.validate(animal);
         return animalRepository.save(animal);
     }
 
-    public List<Animal> getAllAnimals(){
+    public List<Animal> getAllAnimals() {
         return animalRepository.findAll();
     }
 
-    public Animal getAnimal(Long id){
+    public Animal getAnimal(Long id) {
         return animalRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Животное не найдено: " + id));
     }
 
@@ -55,15 +54,14 @@ public class ShelterService {
         animalRepository.deleteById(id);
     }
 
-    public Adopter addAdopter(Adopter adopter){
+    public Adopter addAdopter(Adopter adopter) {
         adopterValidator.validate(adopter);
         return adopterRepository.save(adopter);
     }
 
-    public List<Adopter> getAllAdopters(){
+    public List<Adopter> getAllAdopters() {
         return adopterRepository.findAll();
     }
-
 
 
     public AdoptionRequest createRequest(Long animalId, Long adopterId) {
@@ -84,10 +82,9 @@ public class ShelterService {
     }
 
 
-    public List<AdoptionRequest> getAllRequests(){
+    public List<AdoptionRequest> getAllRequests() {
         return requestRepository.findAll();
     }
-
 
 
     public void approveRequest(Long requestId) {

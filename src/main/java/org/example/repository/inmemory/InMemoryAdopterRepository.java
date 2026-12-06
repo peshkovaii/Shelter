@@ -3,7 +3,12 @@ package org.example.repository.inmemory;
 import org.example.core.Adopter;
 import org.example.repository.AdopterRepository;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
 
 public class InMemoryAdopterRepository implements AdopterRepository {
     private final Map<Long, Adopter> storage = new HashMap<>();

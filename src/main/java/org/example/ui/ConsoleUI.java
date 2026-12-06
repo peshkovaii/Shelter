@@ -1,4 +1,3 @@
-
 package org.example.ui;
 
 import org.example.ui.command.Command;
@@ -80,19 +79,13 @@ public class ConsoleUI {
     }
 
     private void printHelp() {
-        System.out.println("""
-                Доступные команды:
-                help
-                add animal <name> <species> <breed> <age>
-                add adopter <ФИО> <телефон> <email>
-                list animals
-                list adopters
-                list requests
-                get animal <id>
-                delete animal <id>
-                adopt <animalId> <adopterId>
-                approve <requestId>
-                exit
-                """);
+        System.out.println("Доступные команды:");
+        System.out.println("help");
+
+        for (String commandName : commands.keySet()) {
+            System.out.println(commandName);
+        }
+
+        System.out.println("exit");
     }
 }

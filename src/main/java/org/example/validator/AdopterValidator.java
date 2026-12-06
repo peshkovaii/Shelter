@@ -19,7 +19,7 @@ public class AdopterValidator {
 
         if (adopter.getMail() == null || adopter.getMail().isBlank()
                 || !adopter.getMail().contains("@")) {
-            throw new IllegalArgumentException("Некорректно введен или отсутвует email");
+            throw new IllegalArgumentException("Некорректно введен или отсутсвует email");
         }
 
 

@@ -1,15 +1,17 @@
 package org.example.repository.inmemory;
 
-
 import org.example.core.AdoptionRequest;
 import org.example.repository.AdoptionRequestRepository;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 public class InMemoryAdoptionRequestRepository implements AdoptionRequestRepository {
     private final Map<Long, AdoptionRequest> storage = new HashMap<>();
     private long nextId = 1;
-
 
     @Override
     public AdoptionRequest save(AdoptionRequest request) {
