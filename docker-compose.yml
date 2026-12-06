@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16
+    container_name: shelter-db
+    environment:
+      POSTGRES_DB: shelter
+      POSTGRES_USER: shelter_user
+      POSTGRES_PASSWORD: shelter_password
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shelter_user -d shelter"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    stdin_open: true
+    tty: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/shelter
+      DB_USERNAME: shelter_user
+      DB_PASSWORD: shelter_password
+
+volumes:
+  postgres_data:
