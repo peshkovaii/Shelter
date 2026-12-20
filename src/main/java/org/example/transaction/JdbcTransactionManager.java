@@ -7,6 +7,7 @@ import java.sql.SQLException;
 public class JdbcTransactionManager implements TransactionManager {
 
     private final DataSource dataSource;
+    // Соединение активной транзакции принадлежит потоку HTTP-запроса.
     private final ThreadLocal<Connection> currentConnection =
             new ThreadLocal<>();
 
