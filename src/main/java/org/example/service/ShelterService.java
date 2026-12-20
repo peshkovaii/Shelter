@@ -1,6 +1,5 @@
 package org.example.service;
 
-
 import org.example.core.Adopter;
 import org.example.core.AdoptionRequest;
 import org.example.core.Animal;
@@ -61,7 +60,7 @@ public class ShelterService {
         return animalRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Животное не найдено: " + id));
     }
 
-    public void deleteAnimal(Long id) {
+    public synchronized void deleteAnimal(Long id) {
         getAnimal(id);
 
         for (AdoptionRequest request : requestRepository.findAll()) {
@@ -84,8 +83,7 @@ public class ShelterService {
         return adopterRepository.findAll();
     }
 
-
-    public AdoptionRequest createRequest(Long animalId, Long adopterId) {
+    public synchronized AdoptionRequest createRequest(Long animalId, Long adopterId) {
         Animal animal = getAnimal(animalId);
 
         if (animal.getStatus() != AnimalStatus.IN_SHELTER) {
@@ -102,12 +100,11 @@ public class ShelterService {
         return requestRepository.save(request);
     }
 
-
     public List<AdoptionRequest> getAllRequests() {
         return requestRepository.findAll();
     }
 
-    public void approveRequest(Long requestId) {
+    public synchronized void approveRequest(Long requestId) {
         transactionManager.execute(
                 () -> approveRequestInternal(requestId)
         );
@@ -146,6 +143,5 @@ public class ShelterService {
             }
         }
     }
-
 
 }
