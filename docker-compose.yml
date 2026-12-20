@@ -3,15 +3,15 @@ services:
     image: postgres:16
     container_name: shelter-db
     environment:
-      POSTGRES_DB: shelter
-      POSTGRES_USER: shelter_user
-      POSTGRES_PASSWORD: shelter_password
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
       - "127.0.0.1:5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U shelter_user -d shelter"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -24,9 +24,10 @@ services:
       db:
         condition: service_healthy
     environment:
-      DB_URL: jdbc:postgresql://db:5432/shelter
-      DB_USERNAME: shelter_user
-      DB_PASSWORD: shelter_password
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_MAX_POOL_SIZE: ${DB_MAX_POOL_SIZE}
 
 volumes:
   postgres_data:

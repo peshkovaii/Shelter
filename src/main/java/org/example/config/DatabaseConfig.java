@@ -5,28 +5,32 @@ import com.zaxxer.hikari.HikariDataSource;
 
 public final class DatabaseConfig {
 
-    private static final int MAX_POOL_SIZE = 5;
-
     private DatabaseConfig() {
     }
 
     public static HikariDataSource createDataSource() {
         HikariConfig config = new HikariConfig();
 
-        config.setJdbcUrl(getEnv("DB_URL", "jdbc:postgresql://localhost:5433/shelter"));
+        config.setJdbcUrl(getEnv("DB_URL"));
+        config.setUsername(getEnv("DB_USERNAME"));
+        config.setPassword(getEnv("DB_PASSWORD"));
 
-        config.setUsername(getEnv("DB_USERNAME", "shelter_user"));
-
-        config.setPassword(getEnv("DB_PASSWORD", "shelter_password"));
-
-        config.setMaximumPoolSize(MAX_POOL_SIZE);
+        config.setMaximumPoolSize(
+                Integer.parseInt(getEnv("DB_MAX_POOL_SIZE"))
+        );
 
         return new HikariDataSource(config);
     }
 
-    private static String getEnv(String name, String defaultValue) {
+    private static String getEnv(String name) {
         String value = System.getenv(name);
 
-        return value == null || value.isBlank() ? defaultValue : value;
+        if (value == null || value.isBlank()) {
+            throw new IllegalStateException(
+                    "Не задана переменная окружения: " + name
+            );
+        }
+
+        return value;
     }
 }

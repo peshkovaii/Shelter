@@ -52,3 +52,6 @@ logs/
 
 ### IntelliJ IDEA (полностью) ###
 .idea/
+
+.env
+.env
